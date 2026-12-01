@@ -1,0 +1,37 @@
+{
+  "nom_jeu": "La Chocolaterie du Val-Cacao",
+  "carte": {
+    "lignes": 8,
+    "colonnes": 10,
+    "nb_ronces": 10,
+    "symbole_vide": ".",
+    "symbole_ronces": "#"
+  },
+  "ressources_depart": {
+    "argent": 250,
+    "cacao": 20,
+    "sucre": 20,
+    "apprentis": 3
+  },
+  "apprentis": {
+    "revenu_par_tour": 5,
+    "sucre_par_tour": 1,
+    "capacite_depart": 4
+  },
+  "tour_max": 30,
+  "evenements": {
+    "proba_evenement": 0.6,
+    "proba_negatif_base": 0.3,
+    "proba_negatif_par_tour": 0.01,
+    "proba_negatif_max": 0.75,
+    "gravite_par_tour": 0.05
+  },
+  "cout_deblayage": 20,
+  "remboursement_demolition": 0.5,
+  "score": {
+    "par_niveau_batiment": 10,
+    "argent_pour_1_point": 10,
+    "bonus_victoire": 500,
+    "par_tour_restant": 20
+  }
+}

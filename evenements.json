@@ -1,0 +1,68 @@
+[
+  {
+    "id": "grele",
+    "nom": "Grêle sur les cacaoyers",
+    "type": "negatif",
+    "poids": 3,
+    "tour_min": 1,
+    "effets": {
+      "cacao": -8
+    },
+    "message": "Un orage de grêle hache les cabosses : une partie de la récolte est perdue."
+  },
+  {
+    "id": "fourmis",
+    "nom": "Invasion de fourmis",
+    "type": "negatif",
+    "poids": 3,
+    "tour_min": 2,
+    "effets": {
+      "sucre": -6
+    },
+    "message": "Des fourmis ont découvert votre réserve de sucre. Elles se sont servies."
+  },
+  {
+    "id": "inspection",
+    "nom": "Inspection sanitaire",
+    "type": "negatif",
+    "poids": 2,
+    "tour_min": 5,
+    "effets": {
+      "argent": -40
+    },
+    "message": "Un inspecteur trouve une casserole non réglementaire. L'amende tombe... Et à défaut du chocolat... Elle est salée..."
+  },
+  {
+    "id": "critique",
+    "nom": "Critique gastronomique enthousiaste",
+    "type": "positif",
+    "poids": 3,
+    "tour_min": 1,
+    "effets": {
+      "argent": 60
+    },
+    "message": "Un critique célèbre adore vos pralines. Les clients affluent."
+  },
+  {
+    "id": "sucre_canne",
+    "nom": "Livraison de sucre de canne offerte",
+    "type": "positif",
+    "poids": 2,
+    "tour_min": 1,
+    "effets": {
+      "sucre": 10
+    },
+    "message": "Un cousin des îles vous envoie un sac de sucre de canne en cadeau."
+  },
+  {
+    "id": "salon",
+    "nom": "Salon du chocolat de Bruxelles",
+    "type": "positif",
+    "poids": 2,
+    "tour_min": 4,
+    "effets": {
+      "argent": 90
+    },
+    "message": "Votre stand fait sensation au salon : les commandes s'accumulent."
+  }
+]

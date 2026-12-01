@@ -1,0 +1,21 @@
+La Chocolaterie du Val-Cacao
+
+Ressources et rôle:
+Argent (on va dire écus genre pour donner un nom de monnaie): paie les constructions, les améliorations, le déblayage
+Cacao:	produit par les plantations, mangé par l'atelier et le laboratoire
+Sucre:	produit par les betteraves, mangé par l'atelier, 1 par apprenti et par tour
+Apprentis:	rapportent 5 argent (écus) chacun par tour ; limités par la capacité des dortoirs
+
+
+Départ : 250 argent, 20 cacao, 20 sucre, 3 apprentis pour 'linstant.
+
+Il faut aussi que à chaque tour le niveau monte pour compliquer le jeu sinon c'est nul.
+
+Il y aura aussi des evenements qui vont chambouler les tours aléatoirement (il vaut
+que je voie quand et comment genre tout les combiens de tous encore etc). 
+Pour l'instant on va dire 60% de chance par tour qu'on evenement se produise mais faudra
+voir si c'est pas chiant etc et si c'est jouable sinon on baisse et la probabilité
+d'un evenement négatif augmente avec le nombre de tour ce qui le rend plus compliqué de pourquoi pas 
+1% à chaque tout en plus donc au départ 30% pour être simple puis chaque tour=1% en plus
+donc 0,30 + 0,01 × (tour − 1). Et certains évenements n'apparaissent qu'apres un certains
+nombre de tours minimum.

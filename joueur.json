@@ -1,0 +1,16 @@
+{
+  "nom_joueur":"",
+  "tour":1,
+  "seed":0,
+  "sauvegarde": false,
+  "ressources": {
+    "argent": 250,
+    "cacao": 20,
+    "sucre": 20,
+    "apprentis": 3
+  },
+  "carte_joueur":0,
+  "batiments":[]
+  
+  
+}

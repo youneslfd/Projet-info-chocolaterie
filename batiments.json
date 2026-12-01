@@ -1,0 +1,112 @@
+[
+  {
+    "id": "plantation",
+    "nom": "Plantation de cacaoyers",
+    "symbole": "C",
+    "cout": {
+      "argent": 50
+    },
+    "production": {
+      "cacao": 6
+    },
+    "consommation": {
+      "argent": 2
+    },
+    "capacite": {},
+    "niveau_max": 3,
+    "prerequis": {}
+  },
+
+  {
+    "id": "betteraves",
+    "nom": "Champ de betteraves",
+    "symbole": "B",
+    "cout": {
+      "argent": 40
+    },
+    "production": {
+      "sucre": 5
+    },
+    "consommation": {
+      "argent": 1
+    },
+    "capacite": {},
+    "niveau_max": 3,
+    "prerequis": {}
+  },
+
+  {
+    "id": "atelier",
+    "nom": "Atelier de chocolat",
+    "symbole": "A",
+    "cout": {
+      "argent": 80
+    },
+    "production": {
+      "argent": 30
+    },
+    "consommation": {
+      "cacao": 4,
+      "sucre": 2
+    },
+    "capacite": {},
+    "niveau_max": 3,
+    "prerequis": {}
+  },
+
+  {
+    "id": "dortoir",
+    "nom": "Dortoir des apprentis",
+    "symbole": "D",
+    "cout": {
+      "argent": 60
+    },
+    "production": {},
+    "consommation": {},
+    "capacite": {
+      "apprentis": 2
+    },
+    "niveau_max": 3,
+    "prerequis": {}
+  },
+
+  {
+    "id": "labo",
+    "nom": "Laboratoire de recettes",
+    "symbole": "L",
+    "cout": {
+      "argent": 150,
+      "cacao": 40
+    },
+    "production": {
+      "argent": 45
+    },
+    "consommation": {
+      "cacao": 3
+    },
+    "capacite": {},
+    "niveau_max": 3,
+    "prerequis": {
+      "atelier": 2
+    }
+  },
+
+  {
+    "id": "boutique_royale",
+    "nom": "Grande Boutique Royale",
+    "symbole": "G",
+    "cout": {
+      "argent": 600,
+      "sucre": 60
+    },
+    "production": {},
+    "consommation": {},
+    "capacite": {},
+    "niveau_max": 1,
+    "prerequis": {
+      "labo": 2
+    },
+    "victoire": true
+  }
+
+]
