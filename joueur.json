@@ -2,7 +2,6 @@
   "nom_joueur":"",
   "tour":1,
   "seed":0,
-  "sauvegarde": false,
   "ressources": {
     "argent": 250,
     "cacao": 20,
@@ -11,6 +10,4 @@
   },
   "carte_joueur":0,
   "batiments":[]
-  
-  
 }

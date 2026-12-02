@@ -1,6 +1,6 @@
-import time,sys,random,json
+import time,sys,random
 
-def texte(message, vitesse=0.0): #0 pour les test sinon c'ets chiant c'est lent
+def texte(message, vitesse=0.01): #0 pour les test sinon c'ets chiant c'est lent
   for lettre in message:
     sys.stdout.write(lettre)  # Écrit la lettre dans la console
     sys.stdout.flush()         # Force l'affichage immédiat sans attendre la fin de la ligne
@@ -9,17 +9,17 @@ def texte(message, vitesse=0.0): #0 pour les test sinon c'ets chiant c'est lent
 
 def intro():
   print()
-  print("Au cœur du Val-Cacao, la vieille chocolaterie Dumont vient de fermer. Le dernier maître chocolatier est parti, laissant derrière lui trois apprentis, un peu d'argent et des terres envahies par les ronces. Le roi de Brabant visitera la vallée dans trente jours. S'il goûte vos chocolats, la Grande Boutique Royale sera à vous. Plantez, sucrez, perfectionnez vos recettes : et surtout, gardez vos apprentis.")
+  texte("Au cœur du Val-Cacao, la vieille chocolaterie Dumont vient de fermer. Le dernier maître chocolatier est parti, laissant derrière lui trois apprentis, un peu d'argent et des terres envahies par les ronces. Le roi de Brabant visitera la vallée dans trente jours. S'il goûte vos chocolats, la Grande Boutique Royale sera à vous. Plantez, sucrez, perfectionnez vos recettes : et surtout, gardez vos apprentis.")
   print()
-  print("Pour commencer cette aventure, comment voulez-vous vous appeller ? :",end=" ")
-  nom_joueur=input()
+  texte("Pour commencer cette aventure, comment voulez-vous vous appeller ? :")
+  nom_joueur=input("> ")
   if nom_joueur=="":
     nom_joueur="Incognito"
     print("Mhhh ok...")
     time.sleep(0.05)
-    print("Vous preferez rester anonyme...")
+    texte("Vous preferez rester anonyme...")
   print()
-  print("Bienvenue dans l'aventure,",nom_joueur)
+  texte("Bienvenue dans l'aventure,"+ nom_joueur)
   return nom_joueur
     
 def demander_seed():
@@ -46,28 +46,9 @@ def demander_seed():
     random.seed(seed)
     return seed
 
-def commencer_partie(joueur):
+def commencer_partie():
   print()
-  if joueur["sauvegarde"]==True:
-    while True:
-      choix=input("Une sauvegarde a été trouvée, voulez-vous la charger ? (oui/non) : ")
-      if choix=="non":
-        print()
-        print("Vous avez décidé de commencer une nouvelle partie, bon jeu ! ")
-        time.sleep(0.5)
-        return False
-      elif choix=="oui":
-        print()
-        print("Vous avez décidé de continué la partie sauvegardée, bon jeu ! ")
-        time.sleep(0.5)
-        return True
-      else:
-        print()
-        print("Veuillez saisir 'oui' ou 'non' :")
-        print()
-  
-  elif joueur["sauvegarde"]==False:
-    print("Aucune sauvegarde n'a été trouvée, une nouvelle partie va se lancer")
+  texte("Une nouvelle partie va se lancer")
 
 def creer_carte(lignes, colonnes, nb_ronces):
   grille=[]
@@ -221,7 +202,7 @@ def ameliorer(joueur, batiment, info): #1choisir un bâtiment construit, payer c
           payer(joueur, {"cout": cout})
           joueur["batiments"][amelioration-1]["niveau"]+=1
           print(definition(batiment,joueur["batiments"][amelioration-1]["id"])["nom"], "passe au niveau", joueur["batiments"][amelioration-1]["niveau"])
-          break
+          return
         else:
           print("Désolé vous n'avez pas assez d'argent/ressources pour améliorer ce batiment...")
 
@@ -231,73 +212,7 @@ def ameliorer(joueur, batiment, info): #1choisir un bâtiment construit, payer c
     except ValueError:
       print("Veuillez entrer une valeur correcte.")
 
-
-
-
   """ok là le probleme c'est que avec la V1 du code ameliorer j'ai pas de cout croissant genre qui monte avec le niveau exigé donc le cout reste fixe on peut juste spam les ameliorations
-    voici la v1 du code
-
-    
-
-
-  def ameliorer(joueur, batiment, info): #1choisir un bâtiment construit, payer coût × niveau visé, niveau +1
-    print()
-    afficher_carte(joueur["carte_joueur"])
-    print()
-    print("Vos ressources actuelles : ")
-    afficher_ressources(joueur, batiment, info)
-    print()
-
-    if len(joueur["batiments"])==0:
-      print("Vous n'avez aucun batiment disponible qui puisse être amélioré")
-      return
-
-    print("Voici la liste de vos batiments et les améliorations de niveau disponibles : ")
-    print()
-
-    numero=1
-    for b in joueur["batiments"]: #dans le json joueur le batiments sont affichés sous forme {"id": labo, "niveau": 1, "ligne": ligne, "colonne": colonne}
-      d=definition(batiment, b["id"])
-      print(numero, "-", d["nom"],"en case",(b["ligne"], b["colonne"]),"|","Niveau actuel :",b["niveau"],"|","Niveau max :",d["niveau_max"],"|","Cout pour ameliorer :",d["cout"])
-      numero+=1
-    print(numero,"-","J'ai fini mes ameliorations, retourner au menu.")
-
-
-    while True:
-      print()
-      amelioration=input("Quel batiment voulez vous ameliorer ? : ")
-      try:
-        amelioration=int(amelioration)
-        if 1<=amelioration<=len(joueur["batiments"])+1:
-          if amelioration==len(joueur["batiments"])+1:
-            print("Aucune amelioration n'a été faite, vous êtes de retour au menu")
-            return
-
-          if peut_payer(joueur, definition(batiment,joueur["batiments"][amelioration-1]["id"]))==True:
-            if joueur["batiments"][amelioration-1]["niveau"] >= definition(batiment, joueur["batiments"][amelioration-1]["id"])["niveau_max"]:
-              print("Le niveau de ce batiment est déjà au maximum, essayez avec un autre batiment ou retourner au menu pour en construire un nouveau")
-              continue
-            payer(joueur, definition(batiment,joueur["batiments"][amelioration-1]["id"]))
-            joueur["batiments"][amelioration-1]["niveau"]+=1
-          print("Désolé vous n'avez pas assez d'argent/ressources pour améliorer ce batiment...")
-
-        print("Veuillez entrer un chiffre dans la liste")
-        continue
-      except ValueError:
-        print("Veuillez entrer une valeur correcte.")
-
-
-  mais du coup je dois creer un dictionnaire de couts pour pouvoir multiplier par le niveau demandé et c'est plus simple pour les fonctions payer et peut payer qui demandent un dico avec une clef cout dedans
-
-
-  cout = {}
-  for nom in definition(batiment, joueur["batiments"][amelioration-1]["id"])["cout"]:
-    cout[nom] = definition(batiment, joueur["batiments"][amelioration-1]["id"])["cout"][nom] * (joueur["batiments"][amelioration-1]["niveau"] + 1)
-
-
-  pareil pour terminer le tour jpenses que c'est la meilleure methode
-
-  pour optimiser jcrois que je peux nomer tout ça definition(batiment, joueur["batiments"][amelioration-1]["id"]) en bat directement mais on verra après si le prof demande d'optimiser
   """
 
 def demolir(joueur, batiment, info): #2bâtiment -> remboursement 50 %
@@ -364,9 +279,12 @@ def deblayer(joueur, batiment, info): #3ronce -> payer 20, case libérée
     while True:
       afficher_carte(joueur["carte_joueur"])
       print()
-      case=input("Sur quelle case voulez-vous enlever les ronces ? (exemple: 3 5 -> ligne 3 colonne 5) : ")
+      case=input("Sur quelle case voulez-vous enlever les ronces ? (exemple: 3 5 -> ligne 3 colonne 5) | laisser vide pour revenir au menu : ")
       coord=case.split() #ça va faire une liste qui separe les deux genre [3, 5]
       try:
+        if case == "":
+          print("Retour au menu.")
+          return
         if len(coord)!=2: #on regarde, on essaye de voir si la liste a deux elements
           print("Il faut deux nombres separes par un espace.")
           continue 
@@ -383,14 +301,29 @@ def deblayer(joueur, batiment, info): #3ronce -> payer 20, case libérée
     modif_carte(joueur["carte_joueur"], ligne, colonne, info["carte"]["symbole_vide"])
     print()
     print("Vous avez deblayé des ronces en case : ",(ligne, colonne),"|","Il vous reste : ", joueur["ressources"])
+    return
   else:
     print()
     print("Désolé vos ressources actuelles ne vous permettent pas de déblayer des ronces...")
     
-def voir_choco(joueur, batiment): #4afficher la carte et la liste des bâtiments avec leur niveau
+def voir_choco(joueur, batiment, info): #4afficher la carte et la liste des bâtiments avec leur niveau
   print("Voici le statut actuel de votre chocolaterie :")
-  afficher_carte
-
+  print()
+  print("Nom du chocolatier en chef :", joueur["nom_joueur"])
+  print()
+  afficher_carte(joueur["carte_joueur"])
+  legende(batiment, info)
+  print()
+  print("Liste des bâtiments :")
+  if len(joueur["batiments"])==0:
+    print("Vous n'avez aucun batiment pour le moment...")
+  else:
+    for b in joueur["batiments"]:
+      d=definition(batiment, b["id"])
+      print("-", d["nom"],"en case",(b["ligne"], b["colonne"]),"|","Niveau actuel :",b["niveau"])
+  print("Voici vos ressources actuelles : ")
+  afficher_ressources(joueur, batiment, info)
+  
 def terminer_tour(joueur, batiment, evenements, info): #5déclenche la résolution, puis tour +1
   #parcours joueur["batiments"] et pour chacun onretrouve sa définition avec fonction definition
   # puis on applique production * niveau et consommation * niveau
@@ -488,10 +421,31 @@ def terminer_tour(joueur, batiment, evenements, info): #5déclenche la résoluti
     if joueur["ressources"][nom] < 0:
         joueur["ressources"][nom] = 0
 
-def abandonner(): #6sauvegarder ou pas etc puis affichage du score
-  recap_partie
+def abandonner(joueur, batiment, info): #6sauvegarder ou pas etc puis affichage du score
+  print("Voici le récapitulatif de votre partie avant l'abandon : ")
+  print()
+  afficher_carte(joueur["carte_joueur"])
+  legende(batiment, info)
+  recap_partie(joueur, batiment, info)
+  print("==============================================================================")
   print("Etes vous sûr de vouloir abandonner")
-  #plus tard, oui ou non et si oui voulez vous sauvegarder etc 
+  while True:
+    abandon=input("oui/non : ")
+    if abandon=="oui":
+      print("Vous avez abandonné la partie.")
+      break
+    elif abandon=="non":
+      print("Vous avez décidé de continuer la partie.")
+      print()
+      break
+    else:
+      print("Veuillez entrer 'oui' ou 'non'.")
+
+  if abandon=="oui":
+    return True
+  else:
+    return False
+  #plus tard, oui ou non et si oui voulez vous sauvegarder si j'ai le temps sinon on fait juste le score et on quitte 
 
 def choisir_option():
   print()
@@ -517,15 +471,36 @@ def choisir_option():
       print("Veuillez entrer une valeur correcte.")
   return option
 
-def fin_partie_perte():
-  print("" \
-  "===================================================" \
-  "La partie est terminée..." \
-  "Vous n'avez pas accompli votre mission à temps" \
-  "===================================================")
-
-def recap_partie(joueur, batiment, evenements, info):
+def recap_partie(joueur, batiment, info): #le score + la seed
+  print()
   print("Voici le récapitulatif de votre partie")
+  print()
+  print("Nom du joueur :", joueur["nom_joueur"])
+  print("Nombre de tours joués :", joueur["tour"])
+  print("Seed de la partie :", joueur["seed"])
+  #là on va voir chaque bat du joueur et le niveau et renvoyer le score
+  score_bat=0
+  score_vict=0
+  for b in joueur["batiments"]: #sous la forme {"id": "atelier", "niveau": 2, "ligne": 1, "colonne": 1}
+    score_bat+=b["niveau"]*info["score"]["par_niveau_batiment"]
+  
+  if a_gagne(joueur, batiment)==True:
+    score_vict=info["score"]["bonus_victoire"]
+  
+  score_apprentis=(joueur["ressources"]["apprentis"]*info["score"]["par_apprentis"])
+  score_argent=(joueur["ressources"]["argent"]//10)*info["score"]["par_10_argent"]
+  score=score_bat+score_vict+score_apprentis+score_argent
+
+  print()
+  print("Détails du score :")
+  print("Score par niveau de batiment :", score_bat)
+  print("Score par apprentis :", score_apprentis)
+  print("Score par 10 écus :", score_argent)
+  if a_gagne(joueur, batiment)==True:
+    print("Bonus de victoire :", score_vict)
+  print("=============================================================================")
+  print("Score final :", score)
+  print()
 
 def modif_carte(grille, ligne, colonne, symbole):
   grille[ligne][colonne]=symbole
@@ -619,3 +594,16 @@ def a_gagne(joueur, batiment):
             return True
     return False
 
+def fin_partie_victoire():
+  print("====================================================")
+  print("Félicitation, vous avez réussi votre objectif !")
+  print()
+  print("Vous avez accompli votre mission à temps et le roi de Brabant a été conquis par vos chocolats.")
+  print("La Grande Boutique Royale est désormais à vous !")
+  print("====================================================")
+
+def fin_partie_perte():
+  print("====================================================")
+  print("La partie est terminée...")
+  print("Vous n'avez pas accompli votre mission à temps")
+  print("====================================================")
